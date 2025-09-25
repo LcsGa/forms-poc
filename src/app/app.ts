@@ -2,11 +2,21 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
-  selector: 'app-root',
   imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  selector: 'app-root',
+  styles: `
+    [popover]:has(:nth-child(n + 2)) {
+      display: block;
+    }
+  `,
+  template: `
+    <h1>My incredible app</h1>
+
+    <router-outlet />
+
+    <div popover>
+      <router-outlet name="dialog" />
+    </div>
+  `,
 })
-export class App {
-  protected readonly title = signal('forms-poc');
-}
+export class App {}
